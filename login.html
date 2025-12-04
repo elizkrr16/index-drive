@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Вход в личный кабинет - Индекс Драйв</title>
+<style>
+  body {
+    background: #f1f7fc;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content:center;
+    align-items:center;
+    min-height: 100vh;
+    margin:0;
+  }
+  form {
+    background: white;
+    padding: 30px 25px;
+    border-radius: 8px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    width: 320px;
+  }
+  h1 {
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #204d74;
+    text-align: center;
+  }
+  label {
+    display: block;
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: #2c3e50;
+  }
+  input[type=tel],
+  input[type=password] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    font-size: 1rem;
+    box-sizing: border-box;
+  }
+  button {
+    margin-top: 20px;
+    background: #28527a;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 10px 0;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: #1c3c5e;
+  }
+  .register-link {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+  .register-link a {
+    color: #28527a;
+    text-decoration: none;
+  }
+  .register-link a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<form action="#" method="POST" aria-label="Форма входа в личный кабинет">
+  <h1>Вход</h1>
+  <label for="phone">Телефон</label>
+  <input type="tel" id="phone" name="phone" placeholder="+7 (999) 999-99-99" required />
+  
+  <label for="password">Пароль</label>
+  <input type="password" id="password" name="password" required />
+  
+  <button type="submit">Войти</button>
+
+  <div class="register-link">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></div>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Бронирование автомобиля - Индекс Драйв</title>
+  <style>
+    body {
+      background: #f0f7ff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #2c3e50;
+      margin: 0;
+      padding: 20px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    h1 {
+      color: #204d74;
+      text-align: center;
+    }
+    form {
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    fieldset {
+      border: 1px solid #bbb;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      padding: 15px;
+    }
+    legend {
+      font-weight: 700;
+      padding: 0 10px;
+      color: #28527a;
+    }
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    input[type=text],
+    input[type=tel],
+    input[type=date],
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #bbb;
+      border-radius: 4px;
+      font-size: 1rem;
+      box-sizing: border-box;
+      margin-top: 5px;
+    }
+    .flex-row {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .flex-row > div {
+      flex: 1 1 200px;
+    }
+    .discount-info {
+      margin-top: 10px;
+      color: #1a6cae;
+      font-weight: 600;
+    }
+    button {
+      background: #28527a;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      font-size: 1.1rem;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #1c3c5e;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Бронирование автомобиля</h1>
+
+<form id="booking-form" aria-label="Форма бронирования автомобиля">
+  <fieldset>
+    <legend>Данные автомобиля</legend>
+    <div class="flex-row">
+      <div>
+        <label for="car-id">Идентификатор машины</label>
+        <input type="text" id="car-id" name="car_id" placeholder="12345" required />
+      </div>
+      <div>
+        <label for="car-brand">Марка авто</label>
+        <input type="text" id="car-brand" name="car_brand" required />
+      </div>
+      <div>
+        <label for="car-name">Название авто</label>
+        <input type="text" id="car-name" name="car_name" required />
+      </div>
+      <div>
+        <label for="car-number">Номер машины</label>
+        <input type="text" id="car-number" name="car_number" required />
+      </div>
+      <div>
+        <label for="branch">Филиал</label>
+        <select id="branch" name="branch" required>
+          <option value="">Выберите филиал</option>
+          <option value="center">Центр</option>
+          <option value="north">Север</option>
+          <option value="south">Юг</option>
+          <option value="east">Восток</option>
+          <option value="west">Запад</option>
+        </select>
+      </div>
+    </div>
+    <div class="flex-row">
+      <div>
+        <label for="date-book">Дата бронирования</label>
+        <input type="date" id="date-book" name="date_book" required />
+      </div>
+      <div>
+        <label for="date-return">Дата возврата</label>
+        <input type="date" id="date-return" name="date_return" required />
+      </div>
+      <div>
+        <label for="day-cost">Стоимость за день (₽)</label>
+        <input type="number" id="day-cost" name="day_cost" min="0" required />
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Данные клиента</legend>
+    <div class="flex-row">
+      <div>
+        <label for="lastname">Фамилия</label>
+        <input type="text" id="lastname" name="lastname" required />
+      </div>
+      <div>
+        <label for="name">Имя</label>
+        <input type="text" id="name" name="name" required />
+      </div>
+      <div>
+        <label for="patronymic">Отчество</label>
+        <input type="text" id="patronymic" name="patronymic" />
+      </div>
+    </div>
+    <label for="phone">Номер телефона</label>
+    <input type="tel" id="phone" name="phone" placeholder="+7 (999) 999-99-99" required />
+    
+    <label for="passport">Паспортные данные</label>
+    <input type="text" id="passport" name="passport" placeholder="1234 567890" required />
+    
+    <label for="card-num">Банковская карта (последние 4 цифры)</label>
+    <input type="text" id="card-num" name="card_num" placeholder="1234" pattern="\\d{4}" title="Последние 4 цифры карты" required />
+    
+    <label for="birthdate">Дата рождения</label>
+    <input type="date" id="birthdate" name="birthdate" required />
+  </fieldset>
+
+  <div class="discount-info" id="discount-info">Скидка: 0%</div>
+  <div class="discount-info" id="final-cost">Итоговая стоимость: 0 ₽</div>
+
+  <button type="submit">Забронировать</button>
+</form>
+
+<script>
+  const form = document.getElementById('booking-form');
+  const discountInfo = document.getElementById('discount-info');
+  const finalCostInfo = document.getElementById('final-cost');
+  
+  // Обновление стоимости и скидки
+  function updateCost() {
+    const dayCost = parseFloat(form['day_cost'].value) || 0;
+    const dateBook = new Date(form['date_book'].value);
+    const dateReturn = new Date(form['date_return'].value);
+    if(dateReturn <= dateBook) {
+      discountInfo.textContent = 'Дата возврата должна быть позже даты бронирования.';
+      finalCostInfo.textContent = 'Итоговая стоимость: –';
+      return;
+    }
+    const days = Math.ceil((dateReturn - dateBook) / (1000*60*60*24));
+    // Рассчёт скидки: 5% за каждые 3 дня, максимум 25%
+    const discountPercent = Math.min(25, Math.floor(days / 3) * 5);
+    discountInfo.textContent = `Скидка: ${discountPercent}%`;
+    const total = dayCost * days * (1 - discountPercent/100);
+    finalCostInfo.textContent = `Итоговая стоимость: ${total.toFixed(2)} ₽`;
+  }
+  
+  form.addEventListener('input', updateCost);
+  updateCost();
+  
+  form.addEventListener('submit', e => {
+    if (!form.checkValidity()) {
+      return;
+    }
+    e.preventDefault();
+    alert('Бронирование отправлено!');
+    form.reset();
+    updateCost();
+  });
+</script>
+
+</body>
+</html>

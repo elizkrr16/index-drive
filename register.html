@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Регистрация - Индекс Драйв</title>
+<style>
+  body {
+    background: #f1f7fc;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content:center;
+    align-items:center;
+    min-height: 100vh;
+    margin:0;
+  }
+  form {
+    background: white;
+    padding: 30px 25px;
+    border-radius: 8px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    width: 340px;
+  }
+  h1 {
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #204d74;
+    text-align: center;
+  }
+  label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 600;
+    color: #2c3e50;
+  }
+  input[type=text],
+  input[type=tel],
+  input[type=password],
+  input[type=date] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+  }
+  button {
+    margin-top: 10px;
+    background: #28527a;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 10px 0;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: #1c3c5e;
+  }
+</style>
+</head>
+<body>
+
+<form action="#" method="POST" aria-label="Форма регистрации">
+  <h1>Регистрация</h1>
+  
+  <label for="lastname">Фамилия</label>
+  <input type="text" id="lastname" name="lastname" required />
+  
+  <label for="name">Имя</label>
+  <input type="text" id="name" name="name" required />
+  
+  <label for="patronymic">Отчество</label>
+  <input type="text" id="patronymic" name="patronymic" />
+  
+  <label for="passport">Паспортные данные (серия и номер)</label>
+  <input type="text" id="passport" name="passport" required placeholder="1234 567890" pattern=\"\\d{4} \\d{6}\" title=\"Введите серию и номер\" />
+  
+  <label for="phone">Телефон</label>
+  <input type="tel" id="phone" name="phone" placeholder="+7 (999) 999-99-99" required />
+  
+  <label for="birthdate">Дата рождения</label>
+  <input type="date" id="birthdate" name="birthdate" required />
+  
+  <label for="password">Пароль</label>
+  <input type="password" id="password" name="password" required />
+  
+  <label for="password2">Повтор пароля</label>
+  <input type="password" id="password2" name="password2" required />
+  
+  <button type="submit">Зарегистрироваться</button>
+</form>
+
+<script>
+  const form = document.querySelector('form');
+  form.addEventListener('submit', (e) => {
+    const p1 = form.password.value;
+    const p2 = form.password2.value;
+    if (p1 !== p2) {
+      alert('Пароли не совпадают');
+      e.preventDefault();
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Выбор автомобиля - Индекс Драйв</title>
+<style>
+  body {
+    background: #f8faff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0; color: #2c3e50; padding: 20px;
+    max-width: 900px; margin-left: auto; margin-right: auto;
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #204d74;
+  }
+  .car-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+    gap: 20px;
+  }
+  .car-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+  }
+  .car-card img {
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+    margin-bottom: 10px;
+  }
+  .car-info {
+    flex-grow: 1;
+  }
+  .car-info p {
+    margin: 6px 0;
+    font-weight: 600;
+  }
+  .actions {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+  }
+  button {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background 0.3s ease;
+  }
+  .btn-select {
+    background: #28527a;
+    color: white;
+  }
+  .btn-select:hover {
+    background: #1c3c5e;
+  }
+  .btn-cancel {
+    background: #ccc;
+    color: #555;
+  }
+  .btn-cancel:hover {
+    background: #999;
+  }
+</style>
+</head>
+<body>
+
+<h1>Выбор автомобиля</h1>
+
+<div class="car-list" role="list">
+
+  <article class="car-card" role="listitem">
+    <img src="media/images/cars/2017-toyota-yaris-2018-toyota-yaris-2016-toyota-yaris-car-png-favpng-gU5GgcATu1A1GhuELH81Piikh.jpg" alt="Toyota Yaris" />
+    <div class="car-info">
+      <p>Марка: Toyota</p>
+      <p>Модель: Yaris</p>
+      <p>Цвет: Красный</p>
+      <p>Двигатель: Бензиновый</p>
+      <p>Коробка передач: АКП</p>
+    </div>
+    <div class="actions">
+      <button class="btn-select" type="button" onclick="alert('Автомобиль выбран')">Выбрать</button>
+      <button class="btn-cancel" type="button" onclick="alert('Выбор отменен')">Отмена</button>
+    </div>
+  </article>
+
+  <article class="car-card" role="listitem">
+    <img src="media/images/cars/mercedes-car-png-image-5a21734ba7f7d0.482684621512141643688.jpg" alt="Mercedes" />
+    <div class="car-info">
+      <p>Марка: Mercedes</p>
+      <p>Модель: C-Class</p>
+      <p>Цвет: Серебристый</p>
+      <p>Двигатель: Дизельный</p>
+      <p>Коробка передач: МКП</p>
+    </div>
+    <div class="actions">
+      <button class="btn-select" type="button" onclick="alert('Автомобиль выбран')">Выбрать</button>
+      <button class="btn-cancel" type="button" onclick="alert('Выбор отменен')">Отмена</button>
+    </div>
+  </article>
+
+  <!-- Добавьте еще автомобили по образцу -->
+
+</div>
+
+</body>
+</html>

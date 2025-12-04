@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Индекс Драйв - аренда автомобилей</title>
+<style>
+  body {
+    margin:0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f8faff; color: #2c3e50;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #28527a; color: #fff; padding: 10px 20px;
+  }
+  header img { height: 40px; }
+  nav a {
+    color: #cce7ff; text-decoration: none; margin: 0 10px; font-weight: 600;
+  }
+  nav a:hover { color: #fff; text-decoration: underline;}
+  main {
+    padding: 20px;
+    max-width: 1100px;
+    margin: auto;
+  }
+  h1 {
+    color: #204d74;
+    font-weight: 700;
+  }
+  .trust-section {
+    background: #d0e3f3; padding: 20px;
+    border-radius: 8px; margin: 20px 0;
+  }
+  .trust-section h2 {
+    margin-top:0; color: #204d74;
+  }
+  form.search-form {
+    display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 25px;
+  }
+  form label {
+    display: flex; flex-direction: column; font-weight: 600; color: #204d74;
+    flex: 1 1 150px;
+  }
+  select, button {
+    padding: 8px; border-radius: 4px; border: 1px solid #bbb;
+    font-size: 1rem;
+  }
+  button {
+    background: #28527a; color: #fff; border: none; cursor: pointer;
+    flex: 0 0 120px;
+    transition: background 0.3s ease;
+  }
+  button:hover {background: #1c3c5e;}
+  .news-list {
+    display: grid; grid-template-columns: repeat(auto-fill,minmax(250px,1fr)); gap: 15px;
+  }
+  .news-item {
+    background: white; border: 1px solid #bbb; border-radius: 8px; overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 2px 5px rgb(0 0 0 / 0.1);
+    transition: box-shadow 0.3s ease;
+  }
+  .news-item:hover {box-shadow: 0 5px 12px rgb(0 0 0 / 0.2);}
+  .news-item img {
+    width: 100%; height: 140px; object-fit: cover;
+  }
+  .news-content {
+    padding: 12px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .news-content h3 {
+    margin: 0 0 10px 0; font-size: 1.1rem; color: #2c3e50;
+  }
+  .news-content p {
+    margin: 0 0 12px 0; flex-grow: 1; font-size: 0.9rem; color: #555;
+  }
+  .news-content a {
+    text-align: right; font-weight: 600; color: #28527a; text-decoration: none;
+  }
+  .news-content a:hover {
+    text-decoration: underline;
+  }
+  footer {
+    background: #28527a; color: #ccc;
+    padding: 15px 20px;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+  footer nav a {
+    color: #ccc; margin: 0 8px;
+    font-weight: normal;
+  }
+  footer nav a:hover {
+    color: #fff;
+  }
+
+  @media(max-width:600px){
+    form.search-form {
+      flex-direction: column;
+    }
+    button {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="media/images/svg/logo_index_drive.png" alt="Индекс Драйв - Логотип" />
+  <nav>
+    <a href="branches.html">Филиалы</a>
+    <a href="booking.html">Бронирование</a>
+    <a href="login.html">Личный кабинет</a>
+  </nav>
+</header>
+
+<main>
+  <h1>На любой случай, любой автомобиль</h1>
+  <section class="trust-section">
+    <h2>Почему нам доверяют</h2>
+    <ul>
+      <li>Выбирайте любой удобный автомобиль</li>
+      <li>Удобный выбор места, даты и времени</li>
+      <li>Гибкие тарифы</li>
+      <li>Удобная и безопасная оплата</li>
+    </ul>
+  </section>
+
+  <form class="search-form" aria-label="Форма поиска автомобилей">
+    <label>
+      Класс авто
+      <select name="class">
+        <option value="econom">Эконом</option>
+        <option value="premium">Премиум</option>
+      </select>
+    </label>
+    <label>
+      Марка
+      <select name="brand">
+        <option value="">Выберите марку</option>
+        <option value="bmw">BMW</option>
+        <option value="audi">Audi</option>
+        <option value="mazda">Mazda</option>
+        <option value="honda">Honda</option>
+      </select>
+    </label>
+    <label>
+      Модель
+      <select name="model" disabled>
+        <option>Выберите марку сначала</option>
+      </select>
+    </label>
+    <button type="submit">Найти</button>
+  </form>
+
+  <section aria-label="Новости компании">
+    <h2>Новости</h2>
+    <div class="news-list">
+      <article class="news-item">
+        <img src="media/images/icons/5d57246c4a5f838e1e0aec51729ab232.png" alt="Новость 1" />
+        <div class="news-content">
+          <h3>В России вынесли первый приговор за продажу аккаунтов каршеринга</h3>
+          <p>В конце 2020 года в России вынесли первый приговор за продажу аккаунтов каршеринга. Приморский районный суд Петербурга оштрафовал гражданина РФ Романа Амелина на 50 тыс. рублей.</p>
+          <a href="#">Подробнее</a>
+        </div>
+      </article>
+      <article class="news-item">
+        <img src="media/images/icons/pngtree-banking-card-vector-icon-png-image_470691.jpg" alt="Новость 2" />
+        <div class="news-content">
+          <h3>Программа поддержки каршеринга не заработала</h3>
+          <p>25 августа 2020 года стало известно, что программа поддержки каршеринга, анонсированная у президента РФ Владимира Путина, не заработала.</p>
+          <a href="#">Подробнее</a>
+        </div>
+      </article>
+      <article class="news-item">
+        <img src="media/images/icons/free-social-media-icons.webp" alt="Новость 3" />
+        <div class="news-content">
+          <h3>Мошенничество с данными клиентов</h3>
+          <p>Каршеринг становится помощником для мошенников через использование селфи клиентов с паспортом.</p>
+          <a href="#">Подробнее</a>
+        </div>
+      </article>
+      <article class="news-item">
+        <img src="media/images/icons/icons.png" alt="Новость 4" />
+        <div class="news-content">
+          <h3>Столичный каршеринг обвинил Роспотребнадзор в блокировке</h3>
+          <p>Сервисы заявили, что отсутствуют предписания Роспотребнадзора для возобновления докоронавирусной работы.</p>
+          <a href="#">Подробнее</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>Телефон: 8 (800) 555-35-35</div>
+  <nav>
+    <a href="index.html">Главная</a> |
+    <a href="branches.html">Филиалы</a> |
+    <a href="booking.html">Бронирование</a> |
+    <a href="profile.html">Личный кабинет</a> |
+    <a href="cards.html">Банковские карты</a>
+  </nav>
+</footer>
+
+<script>
+  // Пример динамического подбора моделей по марке
+  document.querySelector('select[name="brand"]').addEventListener('change', function() {
+    const modelSelect = document.querySelector('select[name="model"]');
+    const brand = this.value;
+    modelSelect.disabled = !brand;
+    modelSelect.innerHTML = '';
+    const models = {
+      bmw: ['X1', 'X3', 'X5'],
+      audi: ['A3', 'A4', 'Q5'],
+      mazda: ['CX-5', '6', '3'],
+      honda: ['Civic', 'Accord', 'CR-V']
+    };
+    if (brand && models[brand]) {
+      models[brand].forEach(model => {
+        const option = document.createElement('option');
+        option.value = model.toLowerCase();
+        option.textContent = model;
+        modelSelect.appendChild(option);
+      });
+    } else {
+      modelSelect.innerHTML = '<option>Выберите марку сначала</option>';
+    }
+  });
+</script>
+
+</body>
+</html>

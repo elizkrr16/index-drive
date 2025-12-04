@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Личный кабинет - Индекс Драйв</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f8faff;
+    margin: 0;
+    color: #2c3e50;
+  }
+  header {
+    background: #28527a; color: white;
+    padding: 10px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  header h1 {
+    margin: 0; font-weight: 600;
+  }
+  main {
+    max-width: 900px; margin: 20px auto; padding: 0 20px;
+  }
+  section.user-info {
+    background: white; padding: 20px; border-radius: 8px; margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+  section.user-info h2 {
+    margin-top: 0; color: #204d74;
+  }
+  .user-data p {
+    margin: 6px 0;
+  }
+  .btn-group {
+    margin-top: 15px;
+  }
+  button {
+    background: #28527a;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-right: 10px;
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: #1c3c5e;
+  }
+  h3 {
+    color: #204d74;
+    font-weight: 600;
+  }
+  .bookings {
+    background: white; padding: 15px; border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+  .booking-item {
+    border-bottom: 1px solid #ddd; padding: 10px 0;
+  }
+  .booking-item:last-child {
+    border: none;
+  }
+  .booking-item span {
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Личный кабинет</h1>
+</header>
+
+<main>
+  <section class="user-info" aria-label="Информация о пользователе">
+    <h2>Ваши данные</h2>
+    <div class="user-data">
+      <p><strong>Фамилия:</strong> Иванов</p>
+      <p><strong>Имя:</strong> Алексей</p>
+      <p><strong>Отчество:</strong> Николаевич</p>
+      <p><strong>Паспортные данные:</strong> 1234 567890</p>
+      <p><strong>Телефон:</strong> +7 (999) 123-45-67</p>
+      <p><strong>Дата рождения:</strong> 15.04.1990</p>
+    </div>
+    <div class="btn-group">
+      <button onclick="location.href='cards.html'">Банковские карты</button>
+      <button onclick="alert('Выход из кабинета');">Выйти</button>
+    </div>
+  </section>
+
+  <section class="bookings" aria-label="Список бронирований">
+    <h2>Ваши бронирования</h2>
+    <div class="booking-item">
+      <span><strong>Код бронирования:</strong> 123456</span>
+      <span><strong>Идентификатор авто:</strong> 98765</span>
+      <span><strong>Марка:</strong> BMW</span>
+      <span><strong>Дата бронирования:</strong> 2025-10-05</span>
+      <span><strong>Филиал:</strong> Центр</span>
+    </div>
+    <div class="booking-item">
+      <span><strong>Код бронирования:</strong> 123457</span>
+      <span><strong>Идентификатор авто:</strong> 98766</span>
+      <span><strong>Марка:</strong> Audi</span>
+      <span><strong>Дата бронирования:</strong> 2025-10-10</span>
+      <span><strong>Филиал:</strong> Светлый</span>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

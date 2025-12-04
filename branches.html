@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Филиалы - Индекс Драйв</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background: #f8faff;
+    color: #2c3e50;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 20px;
+  }
+  h1 {
+    color: #204d74;
+    text-align: center;
+  }
+  .map {
+    width: 100%;
+    max-height: 400px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+  }
+  .map img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .branches-list {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  .branch {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    cursor: pointer;
+    flex: 1 1 150px;
+    text-align: center;
+    transition: background 0.3s ease;
+  }
+  .branch:hover {
+    background: #d0e3f3;
+  }
+  .cars-list {
+    margin-top: 10px;
+    border-top: 1px solid #ccc;
+    padding-top: 10px;
+  }
+  .car-item {
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .car-item img {
+    width: 60px;
+    height: 35px;
+    object-fit: contain;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Филиалы компании</h1>
+
+<div class="map">
+  <img src="media/images/maps/Kras.png" alt="Карта филиалов" />
+</div>
+
+<div class="branches-list" role="list">
+  <div class="branch" tabindex="0" aria-expanded="false" aria-controls="cars1" role="button">
+    Филиал Центр
+    <div class="cars-list" id="cars1" hidden>
+      <div class="car-item"><img src="media/images/cars/mercedes_PNG80219.png" alt="Mercedes" /> Mercedes C Class</div>
+      <div class="car-item"><img src="media/images/cars/64-648029_classic-car-png-images-transparent-free-download-car.png" alt="Ford Mustang" /> Ford Mustang</div>
+      <div class="car-item"><img src="media/images/cars/BMW-Car-Png-image-copy.jpg" alt="BMW" /> BMW X5</div>
+    </div>
+  </div>
+  <div class="branch" tabindex="0" aria-expanded="false" aria-controls="cars2" role="button">
+    Филиал Восток
+    <div class="cars-list" id="cars2" hidden>
+      <div class="car-item"><img src="media/images/cars/creta-Car-PNG-Image.png" alt="Hyundai Creta" /> Hyundai Creta</div>
+      <div class="car-item"><img src="media/images/cars/fiat-tipo-fiat-automobiles-fiat-egea-car-png-favpng-PNnK7Qfsw13eXUrWc5ryZe4bt.jpg" alt="Fiat Tipo" /> Fiat Tipo</div>
+      <div class="car-item"><img src="media/images/cars/toyota-png-image-car-image-5a226c92224dd7.2450194415122054581405.jpg" alt="Toyota" /> Toyota Camry</div>
+    </div>
+  </div>
+  <!-- Дополним еще 3 филиала по аналогии -->
+</div>
+
+<script>
+  document.querySelectorAll('.branch').forEach(branch => {
+    branch.addEventListener('click', () => {
+      const expanded = branch.getAttribute('aria-expanded') === 'true';
+      branch.setAttribute('aria-expanded', !expanded);
+      const carsList = branch.querySelector('.cars-list');
+      carsList.hidden = expanded;
+    });
+    branch.addEventListener('keypress', e => {
+      if(e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        branch.click();
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
